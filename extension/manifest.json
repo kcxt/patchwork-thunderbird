@@ -1,0 +1,37 @@
+{
+  "manifest_version": 2,
+  "name": "Patchwork: open in Thunderbird",
+  "version": "1.0.0",
+  "description": "Open Patchwork patches and series in Thunderbird via their Message-ID (mid:), from a context menu entry or a button on the patch page.",
+  "icons": {
+    "48": "icons/thunderbird.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "patchwork-thunderbird@local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "permissions": [
+    "menus",
+    "nativeMessaging",
+    "notifications",
+    "storage",
+    "*://patchwork.ozlabs.org/*",
+    "*://patchwork.kernel.org/*"
+  ],
+  "optional_permissions": [
+    "*://*/*"
+  ],
+  "background": {
+    "scripts": ["hosts.js", "background.js"]
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "web_accessible_resources": ["icons/thunderbird.png"]
+}
